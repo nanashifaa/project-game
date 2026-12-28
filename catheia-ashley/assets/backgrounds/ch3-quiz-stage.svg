@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="stageBg" cx="0.5" cy="0.35" r="0.72">
+      <stop offset="0%" stop-color="#FFF9F3"/>
+      <stop offset="50%" stop-color="#FCE4EC"/>
+      <stop offset="100%" stop-color="#E8B8C7"/>
+    </radialGradient>
+    <radialGradient id="spot1" cx="0.32" cy="0" r="0.65">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#FFF8F1" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="spot2" cx="0.68" cy="0" r="0.65">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#FFF8F1" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="curtain" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#C9879C"/>
+      <stop offset="45%" stop-color="#DFA3B6"/>
+      <stop offset="100%" stop-color="#B9758B"/>
+    </linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F6D0DC"/>
+      <stop offset="100%" stop-color="#E2ACBE"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#stageBg)"/>
+  <!-- Spotlights -->
+  <polygon points="390,0 600,0 760,820 180,820" fill="url(#spot1)" opacity="0.5"/>
+  <polygon points="1000,0 1210,0 1420,820 840,820" fill="url(#spot2)" opacity="0.5"/>
+  <!-- Soft sparkle rings -->
+  <circle cx="800" cy="340" r="260" fill="none" stroke="#FFF8F1" stroke-width="4" opacity="0.65"/>
+  <circle cx="800" cy="340" r="340" fill="none" stroke="#F4BFD0" stroke-width="3" stroke-dasharray="14 14" opacity="0.75"/>
+  <!-- Stage floor -->
+  <rect x="0" y="690" width="1600" height="210" fill="url(#floor)"/>
+  <ellipse cx="800" cy="705" rx="640" ry="42" fill="#FFF8F1" opacity="0.45"/>
+  <!-- Star Bunting -->
+  <path d="M120,105 Q800,220 1480,105" fill="none" stroke="#B6768A" stroke-width="3" opacity="0.6"/>
+  <g fill="#FFF8F1" stroke="#C9879C" stroke-width="2">
+    <polygon points="320,136 300,192 345,190"/>
+    <polygon points="480,162 465,218 508,214" fill="#F4BFD0"/>
+    <polygon points="640,174 628,230 672,228"/>
+    <polygon points="800,178 786,236 828,236" fill="#FFE7BD"/>
+    <polygon points="960,174 948,230 992,228"/>
+    <polygon points="1120,162 1105,218 1148,214" fill="#F4BFD0"/>
+    <polygon points="1280,136 1260,192 1305,190"/>
+  </g>
+  <!-- Fairy Lights -->
+  <path d="M0,45 Q400,130 800,60 T1600,45" fill="none" stroke="#FFF8F1" stroke-width="3" opacity="0.8"/>
+  <g fill="#FFF6D1">
+    <circle cx="200" cy="83" r="10"/><circle cx="400" cy="95" r="11"/><circle cx="600" cy="82" r="10"/>
+    <circle cx="800" cy="60" r="12"/><circle cx="1000" cy="40" r="10"/><circle cx="1200" cy="36" r="11"/>
+    <circle cx="1400" cy="44" r="10"/>
+  </g>
+  <!-- Left & Right Curtains -->
+  <path d="M0,0 L280,0 Q180,300 220,740 L0,900 Z" fill="url(#curtain)"/>
+  <path d="M1600,0 L1320,0 Q1420,300 1380,740 L1600,900 Z" fill="url(#curtain)"/>
+  <!-- Curtain scalloped top -->
+  <path d="M0,0 L1600,0 L1600,42 Q1480,100 1360,42 Q1240,100 1120,42 Q1000,100 880,42 Q760,100 640,42 Q520,100 400,42 Q280,100 160,42 Q80,82 0,42 Z" fill="#C9879C"/>
+  <!-- Cute stars & hearts -->
+  <g fill="#FFF8F1" opacity="0.85">
+    <circle cx="450" cy="360" r="5"/><circle cx="1150" cy="310" r="6"/><circle cx="690" cy="290" r="4"/>
+    <circle cx="940" cy="420" r="5"/><circle cx="340" cy="520" r="4"/><circle cx="1260" cy="480" r="5"/>
+  </g>
+</svg>

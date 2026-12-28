@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FCE8EE"/>
+      <stop offset="55%" stop-color="#FFF5EA"/>
+      <stop offset="100%" stop-color="#F7D9E3"/>
+    </linearGradient>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FDEEF2"/>
+      <stop offset="100%" stop-color="#F3D5DE"/>
+    </linearGradient>
+    <linearGradient id="table" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFF6EC"/>
+      <stop offset="100%" stop-color="#EED4C4"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="0.22" cy="0.2" r="0.55">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9"/>
+      <stop offset="45%" stop-color="#FFF3E0" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#F8DDE5" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="latte1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFF9F4"/>
+      <stop offset="55%" stop-color="#F5C2D2"/>
+      <stop offset="100%" stop-color="#E28FA9"/>
+    </linearGradient>
+  </defs>
+  <!-- Wall -->
+  <rect width="1600" height="900" fill="url(#wall)"/>
+  <!-- Arched Window -->
+  <rect x="280" y="70" width="1040" height="530" rx="220" fill="url(#sky)" stroke="#FFF8F1" stroke-width="22"/>
+  <rect x="280" y="70" width="1040" height="530" rx="220" fill="url(#sun)"/>
+  <!-- Soft Window Bokeh -->
+  <circle cx="480" cy="240" r="85" fill="#FFFFFF" opacity="0.35"/>
+  <circle cx="1110" cy="210" r="110" fill="#F8DDE5" opacity="0.45"/>
+  <circle cx="960" cy="340" r="65" fill="#FFFFFF" opacity="0.4"/>
+  <circle cx="640" cy="390" r="50" fill="#FFE8C8" opacity="0.35"/>
+  <circle cx="1190" cy="430" r="58" fill="#FFFFFF" opacity="0.3"/>
+  <!-- Window Mullions -->
+  <line x1="800" y1="70" x2="800" y2="600" stroke="#FFF8F1" stroke-width="14"/>
+  <line x1="280" y1="360" x2="1320" y2="360" stroke="#FFF8F1" stroke-width="12"/>
+  <!-- Curtains -->
+  <path d="M230,50 Q340,260 280,620 L180,620 L180,50 Z" fill="#FFF8F1" opacity="0.72"/>
+  <path d="M1370,50 Q1260,260 1320,620 L1420,620 L1420,50 Z" fill="#FFF8F1" opacity="0.72"/>
+  <!-- Hanging Fairy Lights -->
+  <path d="M0,120 Q400,200 800,130 T1600,120" fill="none" stroke="#C9879C" stroke-width="3" opacity="0.45"/>
+  <g fill="#FFF7D6" opacity="0.9">
+    <circle cx="180" cy="147" r="9"/><circle cx="380" cy="166" r="10"/><circle cx="590" cy="156" r="9"/>
+    <circle cx="800" cy="130" r="10"/><circle cx="1020" cy="108" r="9"/><circle cx="1230" cy="101" r="10"/>
+    <circle cx="1430" cy="108" r="9"/>
+  </g>
+  <!-- Sunlight rays -->
+  <polygon points="340,120 650,120 980,760 440,760" fill="#FFFDF9" opacity="0.22"/>
+  <!-- Cute Wall Shelf -->
+  <rect x="60" y="340" width="160" height="16" rx="8" fill="#E3B5C3"/>
+  <ellipse cx="140" cy="322" rx="34" ry="18" fill="#C9879C"/>
+  <path d="M115,310 Q140,255 165,310" fill="#F4BFD0" opacity="0.75"/>
+  <!-- Cafe Table -->
+  <path d="M0,645 Q800,610 1600,645 L1600,900 L0,900 Z" fill="url(#table)"/>
+  <path d="M0,645 Q800,610 1600,645" fill="none" stroke="#FFFDF9" stroke-width="6" opacity="0.8"/>
+  <!-- Left Iced Strawberry Latte -->
+  <g transform="translate(215,535)">
+    <rect x="0" y="45" width="76" height="118" rx="18" fill="url(#latte1)" stroke="#FFFDF9" stroke-width="4"/>
+    <path d="M-4,48 Q38,20 80,48" fill="#FFF8F1" stroke="#F4BFD0" stroke-width="3"/>
+    <line x1="48" y1="-8" x2="38" y2="95" stroke="#C9879C" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="24" cy="70" r="8" fill="#FFFFFF" opacity="0.55"/>
+    <circle cx="52" cy="86" r="7" fill="#FFFFFF" opacity="0.5"/>
+  </g>
+  <!-- Right Iced Matcha/Pink Drink -->
+  <g transform="translate(1310,545)">
+    <rect x="0" y="45" width="74" height="112" rx="18" fill="url(#latte1)" stroke="#FFFDF9" stroke-width="4"/>
+    <path d="M-4,48 Q37,20 78,48" fill="#FFF8F1" stroke="#F4BFD0" stroke-width="3"/>
+    <line x1="25" y1="-8" x2="37" y2="92" stroke="#765A55" stroke-width="7" stroke-linecap="round" opacity="0.65"/>
+  </g>
+  <!-- Tiny Flower Vase -->
+  <g transform="translate(765,540)">
+    <ellipse cx="35" cy="95" rx="28" ry="34" fill="#FFF8F1" stroke="#E5B7C5" stroke-width="3"/>
+    <path d="M22,64 L10,20 M35,62 L35,10 M48,64 L60,24" stroke="#A7BCA0" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="10" cy="20" r="14" fill="#F4BFD0"/>
+    <circle cx="35" cy="10" r="16" fill="#FCE1EA"/>
+    <circle cx="60" cy="24" r="13" fill="#E8A2B8"/>
+    <circle cx="35" cy="10" r="5" fill="#FFF5D6"/>
+  </g>
+  <!-- Drifting petals -->
+  <g fill="#F4BFD0" opacity="0.65">
+    <ellipse cx="520" cy="210" rx="12" ry="6" transform="rotate(24 520 210)"/>
+    <ellipse cx="1040" cy="260" rx="10" ry="5" transform="rotate(-18 1040 260)"/>
+    <ellipse cx="670" cy="490" rx="11" ry="5" transform="rotate(35 670 490)"/>
+    <ellipse cx="930" cy="170" rx="9" ry="5" transform="rotate(-30 930 170)"/>
+  </g>
+</svg>

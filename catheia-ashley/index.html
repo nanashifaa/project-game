@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CATHEIA × ASHLEY — A Little Story About Us</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&family=Poppins:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dialogue.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+</head>
+
+<body>
+  <div id="ambient-particles" class="ambient-particles" aria-hidden="true"></div>
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Soft Rose Scene Curtain Transition -->
+  <div id="scene-curtain" class="scene-curtain" aria-hidden="true">
+    <div class="curtain-inner">
+      <span class="curtain-star">✦</span>
+      <p id="curtain-label" class="curtain-label"></p>
+      <span class="curtain-star">✦</span>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       SCREEN 0 — ANIMATED OPENING TITLE SCREEN
+       ========================================================= -->
+  <section id="screen-title" class="game-screen screen-title is-active" aria-label="Title Screen">
+    <div class="title-bg" aria-hidden="true"></div>
+    <div class="title-tint" aria-hidden="true"></div>
+
+    <!-- Corrected placement: Ashley (blue shirt) LEFT, Catheia (white shirt) RIGHT -->
+    <div class="title-character title-ashley" aria-hidden="true">
+      <img src="assets/characters/ashley/full.png" alt="" />
+    </div>
+    <div class="title-character title-catheia" aria-hidden="true">
+      <img src="assets/characters/catheia/full.png" alt="" />
+    </div>
+
+    <div class="title-card">
+      <button type="button" class="easter-bow title-bow" title="Psst… pita gemas!"
+        aria-label="Pita pink dekoratif">🎀</button>
+      <span class="title-eyebrow">✦ A little Gift For Ash ✦</span>
+      <h1 class="game-title">
+        <span>CATHEIA</span>
+        <em class="title-times">×</em>
+        <span>ASHLEY</span>
+      </h1>
+      <p class="game-subtitle">A Little Story About Us</p>
+
+      <div class="title-actions">
+        <button type="button" id="title-btn-continue" class="btn btn-primary btn-lg is-hidden">Lanjut · Ch. 01
+          ▸</button>
+        <button type="button" id="title-btn-start" class="btn btn-primary btn-lg">Mulai Cerita ♡</button>
+        <div class="title-secondary-row">
+          <button type="button" id="title-btn-chapters" class="btn btn-soft">Chapter</button>
+          <button type="button" id="title-btn-badges" class="btn btn-soft">Lencana</button>
+          <button type="button" id="title-btn-sound" class="btn btn-soft">🔊 Suara: Nyala</button>
+        </div>
+      </div>
+
+      <p class="title-foot"> · Dibuat dengan sayang &amp; hope u enjoy ya ash</p>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       GLOBAL GAME HUD (shown inside playing screens via CSS)
+       ========================================================= -->
+  <header id="game-hud" class="game-hud" aria-label="Game controls">
+    <div class="hud-left">
+      <button type="button" id="btn-home" class="hud-pill hud-home" title="Kembali ke Judul">
+        <span class="easter-bow-mini">🎀</span>
+        <span class="hud-brand">C×A</span>
+      </button>
+      <button type="button" id="btn-chapters" class="hud-pill hud-chapter-btn" title="Buka Peta Chapter">
+        <span id="hud-chapter-pill">Ch. 01 · Undangan</span>
+      </button>
+    </div>
+
+    <div class="hud-right">
+      <div class="hud-xp-pill" title="XP Pertemanan">
+        <span class="hud-heart">💗</span>
+        <div class="hud-xp-track">
+          <div id="hud-xp-fill" class="hud-xp-fill" style="width: 0%;"></div>
+        </div>
+        <span id="hud-xp" class="hud-xp-text">0 XP</span>
+      </div>
+      <button type="button" id="btn-badges" class="hud-icon-btn" title="Lencana" aria-label="Lencana">
+        <span>🏆</span>
+        <span id="hud-badge-count" class="hud-count">0/8</span>
+      </button>
+      <button type="button" id="btn-log" class="hud-icon-btn" title="Riwayat Dialog (L)" aria-label="Riwayat Dialog">
+        <span>📖</span>
+      </button>
+      <button type="button" id="btn-sound" class="hud-icon-btn" title="Suara Nyala" aria-label="Ubah Suara">
+        <span class="hud-icon">🔊</span>
+      </button>
+      <button type="button" id="btn-reset" class="hud-icon-btn" title="Ulangi Petualangan"
+        aria-label="Ulangi Petualangan">
+        <span>↺</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       SCREEN 1 — CORE VISUAL NOVEL STAGE
+       ========================================================= -->
+  <main id="screen-vn" class="game-screen screen-vn" aria-label="Visual Novel Stage">
+    <div id="vn-bg" class="vn-bg"></div>
+    <div class="vn-vignette" aria-hidden="true"></div>
+
+    <!-- Character Sprite Layer (Ashley LEFT, Catheia RIGHT) -->
+    <div class="sprite-stage">
+      <figure id="sprite-ashley" class="sprite-slot sprite-left is-hidden">
+        <span class="sprite-emote" aria-hidden="true"></span>
+        <img src="assets/characters/ashley/full.png" alt="Ashley" draggable="false" />
+      </figure>
+      <figure id="sprite-catheia" class="sprite-slot sprite-right is-hidden">
+        <span class="sprite-emote" aria-hidden="true"></span>
+        <img src="assets/characters/catheia/full.png" alt="Catheia" draggable="false" />
+      </figure>
+    </div>
+
+    <!-- Interactive Branching Choice Overlay -->
+    <div id="choice-overlay" class="choice-overlay is-hidden" role="group" aria-label="Dialogue Choices"></div>
+
+    <!-- Bottom Visual Novel Dialogue Box -->
+    <div class="dialogue-dock">
+      <div id="dialogue-box" class="dialogue-box speaker-narrator" role="button" tabindex="0"
+        aria-label="Advance dialogue">
+        <div id="speaker-tag" class="speaker-tag is-hidden"></div>
+
+        <div class="dialogue-inner">
+          <div id="dialogue-portrait-wrap" class="dialogue-portrait-wrap is-hidden">
+            <img id="dialogue-portrait" src="assets/characters/catheia/happy.png" alt="" draggable="false" />
+          </div>
+
+          <div class="dialogue-copy">
+            <p id="dialogue-text" class="dialogue-text"></p>
+          </div>
+
+          <span id="dialogue-caret" class="dialogue-caret" aria-hidden="true">▼</span>
+        </div>
+
+        <div class="dialogue-controls" role="toolbar" aria-label="Kontrol Dialog">
+          <button type="button" id="ctrl-auto" class="ctrl-btn" title="Maju Otomatis (A)">Otomatis</button>
+          <button type="button" id="ctrl-skip" class="ctrl-btn" title="Lewati yang Sudah Dibaca (S)">Skip
+            Dibaca</button>
+          <button type="button" id="ctrl-log" class="ctrl-btn" title="Riwayat Dialog (L)">Riwayat</button>
+          <button type="button" id="ctrl-next" class="ctrl-btn ctrl-next">Lanjut ▸</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- =========================================================
+       SCREEN 2 — CHAPTER 03: BESTIE COMPATIBILITY QUIZ
+       ========================================================= -->
+  <section id="screen-quiz" class="game-screen screen-overlay-bg quiz-bg" aria-label="Bestie Compatibility Test">
+    <div class="panel-card quiz-card">
+      <div class="panel-header">
+        <span class="panel-pill">Chapter 03 · Kuis Interaktif</span>
+        <h2>Tes Kecocokan Bestie</h2>
+      </div>
+      <div id="quiz-body" class="quiz-body"></div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SCREEN 3 — CHAPTER 04: SPOTIFY MUSIC ROOM
+       ========================================================= -->
+  <section id="screen-music" class="game-screen screen-overlay-bg music-bg" aria-label="Playlist ode to girlhood.">
+    <div id="music-card" class="panel-card music-card">
+      <span class="panel-pill">Chapter 04 · Soundtrack Terbuka ✦</span>
+      <div class="music-layout">
+        <div class="music-cover-wrap">
+          <img src="assets/illustrations/playlist-cover.svg" alt="Cover playlist ode to girlhood."
+            class="music-cover" />
+          <div class="music-vinyl-ring" aria-hidden="true"></div>
+        </div>
+
+        <div class="music-info">
+          <p class="music-kicker">Khusus buat Ashley</p>
+          <h2 class="music-title">ode to girlhood.</h2>
+          <p class="music-desc">
+            Kumpulan lagu lembut yang mengingatkanku pada obrolan larut malam, lamunan manis, ketawa nggak jelas, dan
+            semua momen kecil yang bikin masa girlhood terasa hangat—bahkan lewat layar.
+          </p>
+
+          <div class="music-fake-bar" aria-hidden="true">
+            <span class="music-wave"><i></i><i></i><i></i><i></i></span>
+            <span class="music-note-label">Musik baru diputar saat kamu klik play ♡</span>
+          </div>
+
+          <div class="music-actions">
+            <a id="spotify-external-link" href="https://open.spotify.com/playlist/4qwwMG2rswOg4l8xgPLcf7"
+              target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              ▶ Buka di Spotify
+            </a>
+            <button type="button" id="btn-load-embed" class="btn btn-secondary">
+              Tampilkan Pemutar
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="spotify-embed-wrap" class="spotify-embed-wrap is-hidden" data-loaded="0"></div>
+
+      <div class="panel-footer">
+        <button type="button" id="music-continue-btn" class="btn btn-primary">Lanjut Cerita ▸</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SCREEN 4 — CHAPTER 05: INTERACTIVE SEAL MINI-PUZZLE
+       ========================================================= -->
+  <section id="screen-puzzle" class="game-screen screen-overlay-bg cg-bg" aria-label="Friendship Seal Mini-Puzzle">
+    <div class="panel-card puzzle-card">
+      <span class="panel-pill">Chapter 05 · Puzzle Segel Rahasia</span>
+      <h2>Cocokkan Charm Pertemanan</h2>
+      <p class="puzzle-subtitle">Balik dua kartu sekaligus untuk mencocokkan empat pasangan dan membuka CG visual novel
+        spesial kita!</p>
+      <p id="puzzle-stats" class="puzzle-stats">Pasangan cocok: 0 / 4 · Langkah: 0</p>
+      <div id="puzzle-grid" class="puzzle-grid" role="group" aria-label="Memory matching cards"></div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SCREEN 5 — CHAPTER 05: SPECIAL CG REVEAL
+       ========================================================= -->
+  <section id="screen-cg" class="game-screen screen-overlay-bg cg-bg" aria-label="Special Illustration Reveal">
+    <div id="cg-frame" class="cg-frame">
+      <!-- Placeholder composite gracefully lets you drop in assets/illustrations/catheia-ashley-cg.png later! -->
+      <div class="cg-artwork">
+        <img src="assets/illustrations/catheia-ashley-cg.png" alt="Catheia and Ashley special illustration"
+          class="cg-custom-img"
+          onerror="this.style.display='none'; this.parentElement.classList.add('use-placeholder-cg');" />
+        <div class="cg-placeholder-scene" aria-hidden="true">
+          <div class="cg-sakura-bg"></div>
+          <div class="cg-gold-glow"></div>
+          <img src="assets/characters/ashley/full.png" alt="Ashley" class="cg-char cg-char-ashley" />
+          <img src="assets/characters/catheia/full.png" alt="Catheia" class="cg-char cg-char-catheia" />
+          <span class="cg-badge-note">Placeholder CG · Letakkan ilustrasi final di
+            assets/illustrations/catheia-ashley-cg.png</span>
+        </div>
+      </div>
+
+      <div class="cg-caption-card">
+        <div class="cg-caption-text">
+          <span class="panel-pill">Chapter 05 · Satu Gambar, Seribu Kata</span>
+          <h2>“Terpisah dua layar, tetap duo favoritku.”</h2>
+          <p>
+            Suatu hari nanti kita bakal menukar piksel ini jadi foto asli bareng—ketawa random yang sama, pencahayaan
+            sedikit lebih bagus, dan kemungkinan besar sambil megang minuman manis yang kelamaan diantre.
+          </p>
+        </div>
+        <div class="cg-actions">
+          <button type="button" id="cg-toggle-ui-btn" class="btn btn-secondary">Tampilan CG Bersih</button>
+          <button type="button" id="cg-continue-btn" class="btn btn-primary">Chapter Terakhir ▸</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SCREEN 6 — CHAPTER 06: GIFT BOX & FINAL FRIENDSHIP LETTER
+       ========================================================= -->
+  <section id="screen-ending" class="game-screen screen-overlay-bg party-bg" aria-label="Ending and Final Gift">
+    <div id="confetti-layer" class="confetti-layer" aria-hidden="true"></div>
+
+    <!-- Step A: Interactive Gift Box -->
+    <div id="gift-stage" class="gift-stage">
+      <span class="panel-pill">Chapter 06 · Kado Terakhir Terbuka!</span>
+      <h2 class="gift-heading">Ada sesuatu yang manis di dalam…</h2>
+      <button type="button" id="gift-box-btn" class="gift-box-btn" aria-label="Ketuk untuk membuka kotak kado">
+        <span class="gift-lid">
+          <span class="gift-bow">🎀</span>
+        </span>
+        <span class="gift-base">
+          <span class="gift-ribbon-v"></span>
+          <span class="gift-ribbon-h"></span>
+        </span>
+      </button>
+      <p id="gift-tap-hint" class="gift-tap-hint">Ketuk kotak kado 3 kali untuk membuka! (0/3)</p>
+    </div>
+
+    <!-- Step B: Revealed Letter -->
+    <div id="gift-unwrapped-panel" class="unwrapped-panel is-hidden">
+      <article id="final-letter-card" class="letter-card">
+        <div class="letter-stamp" aria-hidden="true">♡</div>
+        <p class="letter-date">Untuk: Ashley · Dari: Catheia</p>
+        <h2 class="letter-title">Sedikit Catatan Sebelum Kredit Penutup</h2>
+        <div class="letter-body">
+          <p>Makasih ya sudah jadi bagian dari duniaku yang kecil ini, Ashley.</p>
+          <p>Website ini mungkin berakhir di sini, tapi obrolan random kita jelas nggak bakal pernah berhenti.</p>
+        </div>
+        <p class="letter-sign">Dengan banyak sayang,<br /><span>Catheia ♡</span></p>
+        <div id="ending-stats" class="ending-stats"></div>
+        <div class="ending-actions">
+          <button type="button" id="ending-replay-btn" class="btn btn-primary">Main Lagi ♡</button>
+          <button type="button" id="ending-chapters-btn" class="btn btn-secondary">Chapter</button>
+          <button type="button" id="ending-home-btn" class="btn btn-soft">Layar Judul</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       MODALS — CHAPTER MAP, BADGES, DIALOGUE LOG, CONFIRM
+       ========================================================= -->
+  <div id="modal-chapters" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-card modal-wide" role="dialog" aria-modal="true" aria-labelledby="chapters-title">
+      <div class="modal-header">
+        <div>
+          <h3 id="chapters-title">Peta Chapter</h3>
+          <p id="chapters-level-label" class="modal-subtitle">Baru Masuk · 0 XP</p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="modal-chapters" aria-label="Close">×</button>
+      </div>
+      <div id="chapters-grid" class="chapters-grid"></div>
+    </div>
+  </div>
+
+  <div id="modal-badges" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-card modal-wide" role="dialog" aria-modal="true" aria-labelledby="badges-title">
+      <div class="modal-header">
+        <div>
+          <h3 id="badges-title">Lencana Pertemanan</h3>
+          <p id="badges-summary" class="modal-subtitle">0 dari 8 lencana terkumpul</p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="modal-badges" aria-label="Close">×</button>
+      </div>
+      <div id="badges-grid" class="badges-grid"></div>
+    </div>
+  </div>
+
+  <div id="modal-log" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="log-title">
+      <div class="modal-header">
+        <div>
+          <h3 id="log-title">Riwayat Dialog</h3>
+          <p class="modal-subtitle">Baris dialog &amp; pilihan terbaru di permainan ini</p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="modal-log" aria-label="Close">×</button>
+      </div>
+      <div id="log-list" class="log-list"></div>
+    </div>
+  </div>
+
+  <div id="modal-confirm" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-card modal-compact" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+      <h3 id="confirm-title">Yakin?</h3>
+      <p id="confirm-message" class="modal-subtitle"></p>
+      <div class="confirm-actions">
+        <button type="button" class="btn btn-soft" data-close-modal="modal-confirm">Batal</button>
+        <button type="button" id="confirm-accept-btn" class="btn btn-primary">Ya</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Classic ordered scripts (works on BOTH http:// and double-clicked file://) -->
+  <script src="js/storage.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/story.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/dialogue.js"></script>
+  <script src="js/main.js"></script>
+</body>
+
+</html>

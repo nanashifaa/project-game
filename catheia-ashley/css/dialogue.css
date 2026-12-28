@@ -1,0 +1,398 @@
+/* =========================================================
+   CATHEIA × ASHLEY — Visual Novel Stage & Dialogue System
+   ========================================================= */
+.screen-vn {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: var(--blush);
+}
+
+.vn-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  transition: opacity 0.3s ease;
+}
+
+.vn-bg.is-fading {
+  opacity: 0.45;
+}
+
+.vn-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 248, 241, 0.14) 0%,
+    rgba(255, 248, 241, 0) 35%,
+    rgba(78, 57, 53, 0.18) 100%
+  );
+}
+
+/* Character Sprite Layer */
+.sprite-stage {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.sprite-slot {
+  position: absolute;
+  bottom: 0;
+  margin: 0;
+  height: 80vh;
+  max-height: 720px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  transform-origin: bottom center;
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.34s ease,
+    opacity 0.34s ease;
+}
+
+.sprite-slot img {
+  height: 100%;
+  width: auto;
+  object-fit: contain;
+  user-select: none;
+  filter: drop-shadow(0 16px 32px rgba(78, 57, 53, 0.24));
+  animation: idleFloat 5.6s ease-in-out infinite;
+}
+
+/* Ashley LEFT (Blue shirt, glasses) */
+.sprite-left {
+  left: max(5vw, 44px);
+}
+
+/* Catheia RIGHT (White shirt, brown hair) */
+.sprite-right {
+  right: max(5vw, 44px);
+}
+
+.sprite-right img {
+  animation-delay: -1.8s;
+}
+
+.sprite-slot.is-hidden {
+  opacity: 0;
+  transform: translateY(24px) scale(0.95);
+}
+
+.sprite-slot.is-active {
+  z-index: 4;
+  opacity: 1;
+  transform: scale(1.03);
+  filter: brightness(1.02) saturate(1.05);
+}
+
+.sprite-slot.is-dim {
+  z-index: 2;
+  opacity: 0.9;
+  transform: scale(0.96);
+  filter: brightness(0.84) saturate(0.86);
+}
+
+.sprite-emote {
+  position: absolute;
+  top: 7%;
+  right: 12%;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 248, 241, 0.94);
+  border: 2px solid var(--rose);
+  color: var(--rose-deep);
+  font-size: 16px;
+  font-weight: 700;
+  box-shadow: 0 8px 18px rgba(118, 90, 85, 0.18);
+  opacity: 0;
+  transform: scale(0.6) translateY(8px);
+  transition: opacity 0.24s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 6;
+}
+
+.sprite-right .sprite-emote {
+  right: auto;
+  left: 12%;
+}
+
+.sprite-emote.is-visible {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+/* Choice Overlay */
+.choice-overlay {
+  position: absolute;
+  inset: 0;
+  bottom: 210px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 18px;
+  z-index: 18;
+  background: rgba(78, 57, 53, 0.16);
+  backdrop-filter: blur(2px);
+}
+
+.choice-btn {
+  width: min(560px, 100%);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 20px;
+  border-radius: 999px;
+  border: 2px solid var(--rose);
+  background: rgba(255, 248, 241, 0.96);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 500;
+  text-align: left;
+  box-shadow: 0 12px 26px rgba(78, 57, 53, 0.18);
+  transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+  animation: choicePop 0.28s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.choice-btn:nth-child(2) { animation-delay: 0.05s; }
+.choice-btn:nth-child(3) { animation-delay: 0.1s; }
+
+.choice-btn:hover {
+  transform: translateY(-2px) scale(1.015);
+  background: var(--baby);
+  border-color: var(--rose-deep);
+}
+
+.choice-key {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--blush);
+  color: var(--rose-deep);
+  font-weight: 700;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+.choice-text {
+  flex: 1;
+}
+
+.choice-diamond {
+  color: var(--rose);
+  font-size: 15px;
+}
+
+/* Bottom Dialogue Dock */
+.dialogue-dock {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 18px;
+  display: flex;
+  justify-content: center;
+  padding: 0 18px;
+  z-index: 22;
+}
+
+.dialogue-box {
+  position: relative;
+  width: min(980px, 100%);
+  min-height: 156px;
+  padding: 20px 24px 12px;
+  border-radius: 26px;
+  background: rgba(255, 248, 241, 0.94);
+  backdrop-filter: blur(14px);
+  border: 2px solid rgba(201, 135, 156, 0.65);
+  box-shadow: 0 18px 44px rgba(78, 57, 53, 0.22), inset 0 0 0 4px rgba(248, 221, 229, 0.45);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+  user-select: none;
+}
+
+.dialogue-box.speaker-catheia {
+  border-color: var(--rose);
+}
+
+.dialogue-box.speaker-ashley {
+  border-color: var(--ashley-accent);
+  box-shadow: 0 18px 44px rgba(78, 57, 53, 0.22), inset 0 0 0 4px rgba(215, 226, 242, 0.55);
+}
+
+.speaker-tag {
+  position: absolute;
+  top: -20px;
+  left: 26px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 18px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #D996AC, #C27B92);
+  color: var(--ivory);
+  font-family: 'Playfair Display', serif;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  border: 2px solid var(--ivory);
+  box-shadow: 0 6px 16px rgba(172, 105, 127, 0.28);
+}
+
+.dialogue-box.speaker-ashley .speaker-tag {
+  background: linear-gradient(135deg, #8DA6CB, #6F88AE);
+}
+
+.dialogue-inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-height: 82px;
+  padding-top: 6px;
+}
+
+.dialogue-portrait-wrap {
+  width: 82px;
+  height: 82px;
+  border-radius: 18px;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 3px solid var(--ivory);
+  box-shadow: 0 8px 18px rgba(118, 90, 85, 0.18);
+  background: var(--blush);
+}
+
+.dialogue-portrait-wrap.portrait-ashley {
+  background: var(--ashley-tint);
+}
+
+.dialogue-portrait-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.dialogue-copy {
+  flex: 1;
+  padding-right: 26px;
+}
+
+.dialogue-text {
+  margin: 0;
+  font-size: 16.5px;
+  line-height: 1.62;
+  color: var(--ink);
+  font-weight: 400;
+}
+
+.dialogue-box.speaker-narrator .dialogue-text {
+  font-style: italic;
+  color: var(--brown);
+}
+
+.dialogue-caret {
+  position: absolute;
+  right: 4px;
+  bottom: 8px;
+  color: var(--rose-deep);
+  font-size: 14px;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.dialogue-caret.is-visible {
+  opacity: 1;
+  animation: caretBounce 1s ease-in-out infinite;
+}
+
+.dialogue-controls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed rgba(201, 135, 156, 0.35);
+}
+
+.ctrl-btn {
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(201, 135, 156, 0.45);
+  background: rgba(248, 221, 229, 0.45);
+  color: var(--brown);
+  font-size: 12px;
+  font-weight: 600;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+
+.ctrl-btn:hover:not(:disabled) {
+  background: var(--baby);
+}
+
+.ctrl-btn.is-on {
+  background: var(--rose);
+  color: var(--ivory);
+  border-color: var(--rose-deep);
+}
+
+.ctrl-btn.ctrl-next {
+  background: linear-gradient(135deg, #D996AC, #C27B92);
+  color: var(--ivory);
+  border-color: transparent;
+  padding: 0 16px;
+}
+
+.ctrl-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+@media (max-width: 720px) {
+  .sprite-slot {
+    height: 62vh;
+    bottom: 132px;
+  }
+  .sprite-left { left: -6vw; }
+  .sprite-right { right: -6vw; }
+  .dialogue-dock {
+    bottom: 10px;
+    padding: 0 10px;
+  }
+  .dialogue-box {
+    min-height: 152px;
+    padding: 18px 14px 10px;
+  }
+  .dialogue-portrait-wrap {
+    width: 62px;
+    height: 62px;
+    border-radius: 14px;
+  }
+  .dialogue-text {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .speaker-tag {
+    left: 16px;
+    font-size: 14px;
+    padding: 5px 14px;
+  }
+  .choice-overlay {
+    bottom: 185px;
+  }
+  .choice-btn {
+    font-size: 13.5px;
+    padding: 12px 16px;
+  }
+}

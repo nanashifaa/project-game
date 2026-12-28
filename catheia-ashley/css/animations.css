@@ -1,0 +1,194 @@
+/* =========================================================
+   CATHEIA × ASHLEY — Transitions, Particles & Acting Motion
+   ========================================================= */
+
+/* Ambient floating petals & sparkles */
+.ambient-particles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 3;
+}
+
+.ambient-dot {
+  position: absolute;
+  top: -24px;
+  color: #C9879C;
+  animation: petalFall linear infinite;
+}
+
+@keyframes petalFall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(28px, 50vh, 0) rotate(140deg);
+  }
+  100% {
+    transform: translate3d(-16px, 112vh, 0) rotate(280deg);
+  }
+}
+
+/* Soft Rose Scene Curtain */
+.scene-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #F8DDE5, #FFF8F1, #F4BFD0);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.34s ease, visibility 0.34s ease;
+}
+
+.scene-curtain.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.curtain-inner {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 28px;
+  border-radius: 999px;
+  background: rgba(255, 248, 241, 0.85);
+  border: 2px solid rgba(201, 135, 156, 0.5);
+  box-shadow: 0 12px 30px rgba(118, 90, 85, 0.14);
+}
+
+.curtain-label {
+  margin: 0;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: clamp(18px, 2.8vw, 24px);
+  color: var(--brown);
+}
+
+.curtain-star {
+  color: var(--rose);
+  font-size: 18px;
+  animation: twinkle 1.4s ease-in-out infinite;
+}
+
+/* Background gentle drift */
+@keyframes slowDrift {
+  0% { transform: scale(1.03) translateX(0); }
+  100% { transform: scale(1.06) translateX(-10px); }
+}
+
+/* Character idle float */
+@keyframes idleFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+/* Sprite Acting Animations */
+.anim-bounce {
+  animation: spriteBounce 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.anim-shake {
+  animation: spriteShake 0.45s ease;
+}
+
+.anim-blush {
+  animation: spriteBlush 0.7s ease;
+}
+
+@keyframes spriteBounce {
+  0%, 100% { transform: scale(1.03) translateY(0); }
+  35% { transform: scale(1.05) translateY(-18px); }
+  70% { transform: scale(1.03) translateY(-4px); }
+}
+
+@keyframes spriteShake {
+  0%, 100% { transform: scale(1.03) translateX(0); }
+  20% { transform: scale(1.03) translateX(-12px); }
+  45% { transform: scale(1.03) translateX(12px); }
+  70% { transform: scale(1.03) translateX(-7px); }
+  88% { transform: scale(1.03) translateX(6px); }
+}
+
+@keyframes spriteBlush {
+  0%, 100% { filter: brightness(1.02) saturate(1.05); }
+  50% { filter: brightness(1.06) saturate(1.25) drop-shadow(0 0 20px rgba(244, 150, 178, 0.65)); }
+}
+
+/* Caret, choices, twinkle */
+@keyframes caretBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(5px); }
+}
+
+@keyframes choicePop {
+  from { opacity: 0; transform: translateY(10px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.45; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.18); }
+}
+
+@keyframes eqPulse {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+
+/* Music unlock entrance */
+.music-card.is-unlocking {
+  animation: cardReveal 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cg-frame.is-revealed {
+  animation: cgUnveil 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes cardReveal {
+  from { opacity: 0; transform: translateY(20px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes cgUnveil {
+  from { opacity: 0; transform: scale(0.93); filter: brightness(1.22); }
+  to { opacity: 1; transform: scale(1); filter: brightness(1); }
+}
+
+/* Gift box rattle */
+.gift-box-btn.is-shaking {
+  animation: giftShake 0.45s ease;
+}
+
+@keyframes giftShake {
+  0%, 100% { transform: rotate(0) scale(1); }
+  20% { transform: rotate(-9deg) scale(1.06); }
+  45% { transform: rotate(9deg) scale(1.08); }
+  70% { transform: rotate(-5deg) scale(1.04); }
+  90% { transform: rotate(4deg) scale(1.02); }
+}
+
+/* Confetti celebration */
+.confetti-piece {
+  position: absolute;
+  top: -24px;
+  animation: confettiDrop linear forwards;
+}
+
+@keyframes confettiDrop {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  85% { opacity: 1; }
+  100% { transform: translateY(108vh) rotate(540deg); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

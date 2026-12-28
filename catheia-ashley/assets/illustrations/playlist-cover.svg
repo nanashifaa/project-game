@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FCE4EC"/>
+      <stop offset="50%" stop-color="#FFF8F1"/>
+      <stop offset="100%" stop-color="#F2C8D6"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.3" cy="0.25" r="0.7">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#F8DDE5" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="600" rx="44" fill="url(#bg)"/>
+  <rect width="600" height="600" rx="44" fill="url(#glow)"/>
+  <!-- Soft gingham border frame -->
+  <rect x="28" y="28" width="544" height="544" rx="34" fill="none" stroke="#C9879C" stroke-width="3" stroke-dasharray="10 8" opacity="0.65"/>
+  <!-- Cute vinyl / cassette hybrid -->
+  <g transform="translate(300,260)">
+    <circle cx="0" cy="0" r="142" fill="#765A55" opacity="0.16"/>
+    <circle cx="0" cy="0" r="134" fill="#FFF8F1" stroke="#C9879C" stroke-width="4"/>
+    <circle cx="0" cy="0" r="112" fill="none" stroke="#F4BFD0" stroke-width="2"/>
+    <circle cx="0" cy="0" r="92" fill="none" stroke="#F4BFD0" stroke-width="2" opacity="0.75"/>
+    <circle cx="0" cy="0" r="68" fill="#F4BFD0"/>
+    <circle cx="0" cy="0" r="22" fill="#FFF8F1" stroke="#C9879C" stroke-width="3"/>
+    <text x="0" y="-4" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="14" fill="#765A55">side a</text>
+  </g>
+  <!-- Pastel headphones arc -->
+  <path d="M128,270 C128,95 472,95 472,270" fill="none" stroke="#C9879C" stroke-width="20" stroke-linecap="round"/>
+  <path d="M134,264 C134,108 466,108 466,264" fill="none" stroke="#F8DDE5" stroke-width="9" stroke-linecap="round"/>
+  <rect x="92" y="242" width="56" height="96" rx="26" fill="#F4BFD0" stroke="#C9879C" stroke-width="5"/>
+  <rect x="452" y="242" width="56" height="96" rx="26" fill="#F4BFD0" stroke="#C9879C" stroke-width="5"/>
+  <!-- Cherry blossom accents -->
+  <g fill="#F4BFD0" stroke="#FFF8F1" stroke-width="2">
+    <circle cx="132" cy="438" r="18"/><circle cx="155" cy="422" r="15"/><circle cx="152" cy="452" r="14"/>
+    <circle cx="468" cy="148" r="16"/><circle cx="488" cy="134" r="13"/>
+  </g>
+  <g fill="#C9879C" opacity="0.7">
+    <text x="300" y="458" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="40" fill="#765A55">ode to girlhood.</text>
+    <text x="300" y="494" text-anchor="middle" font-family="sans-serif" font-size="16" letter-spacing="3" fill="#9A7E78">CATHEIA × ASHLEY</text>
+  </g>
+  <!-- Sparkles -->
+  <g fill="#C9879C" opacity="0.75">
+    <text x="96" y="128" font-size="24">✦</text>
+    <text x="488" y="428" font-size="22">♡</text>
+    <text x="515" y="198" font-size="18">✧</text>
+  </g>
+</svg>
